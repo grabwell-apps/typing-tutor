@@ -36,42 +36,63 @@ func drawIcon(in canvas: CGRect) {
         .draw(in: NSRect(x: body.minX, y: body.midY, width: body.width, height: body.height / 2), angle: -90)
     NSGraphicsContext.restoreGraphicsState()
 
-    // Keycap: a side (darker) and a top face, slightly right of centre to leave room for motion lines.
-    let capW = body.width * 0.46
-    let capRect = NSRect(x: body.midX - capW / 2 + body.width * 0.06, y: body.midY - capW / 2 - body.width * 0.03,
-                         width: capW, height: capW)
-    let r = capW * 0.2
+    // A keyboard: a light slab with three rows of keys and a space bar. The home keys F and J are blue, with their
+    // bumps. Small sizes get fewer, bigger keys so the shape still reads as a keyboard.
+    let small = s <= 64
+    let inset: CGFloat = small ? 0.06 : 0.09
+    let slab = NSRect(x: body.minX + body.width * inset, y: body.minY + body.height * (small ? 0.16 : 0.2),
+                      width: body.width * (1 - inset * 2), height: body.height * (small ? 0.64 : 0.56))
+    let slabR = slab.height * 0.12
     NSGraphicsContext.saveGraphicsState()
-    let capShadow = NSShadow()
-    capShadow.shadowColor = color(0x0B1E4A, 0.35)
-    capShadow.shadowBlurRadius = s * 0.03
-    capShadow.shadowOffset = NSSize(width: 0, height: -s * 0.02)
-    capShadow.set()
+    let slabShadow = NSShadow()
+    slabShadow.shadowColor = color(0x0B1E4A, 0.4)
+    slabShadow.shadowBlurRadius = s * 0.03
+    slabShadow.shadowOffset = NSSize(width: 0, height: -s * 0.02)
+    slabShadow.set()
     color(0xC9D7F7).setFill()
-    NSBezierPath(roundedRect: capRect, xRadius: r, yRadius: r).fill()
+    NSBezierPath(roundedRect: slab, xRadius: slabR, yRadius: slabR).fill()
     NSGraphicsContext.restoreGraphicsState()
+    let top = NSRect(x: slab.minX, y: slab.minY + slab.height * 0.04, width: slab.width, height: slab.height * 0.96)
+    NSGradient(colors: [color(0xFFFFFF), color(0xEEF3FE)])?
+        .draw(in: NSBezierPath(roundedRect: top, xRadius: slabR, yRadius: slabR), angle: -90)
 
-    let face = NSRect(x: capRect.minX + capW * 0.07, y: capRect.minY + capW * 0.13,
-                      width: capW * 0.86, height: capW * 0.8)
-    let facePath = NSBezierPath(roundedRect: face, xRadius: r * 0.8, yRadius: r * 0.8)
-    NSGradient(colors: [color(0xFFFFFF), color(0xEEF3FE)])?.draw(in: facePath, angle: -90)
-
-    // Home-row bump.
-    let bumpW = face.width * 0.34
-    let bump = NSRect(x: face.midX - bumpW / 2, y: face.minY + face.height * 0.22, width: bumpW, height: face.height * 0.075)
-    color(0x2563D9).setFill()
-    NSBezierPath(roundedRect: bump, xRadius: bump.height / 2, yRadius: bump.height / 2).fill()
-
-    // Motion lines to the left of the key.
-    color(0xFFFFFF, 0.9).setFill()
-    let lineH = body.width * 0.045
-    let lengths: [CGFloat] = [0.17, 0.24, 0.13]
-    for (i, len) in lengths.enumerated() {
-        let y = capRect.midY + (CGFloat(i) - 1) * lineH * 2.3 - lineH / 2
-        let w = body.width * len
-        let x = capRect.minX - body.width * 0.05 - w
-        NSBezierPath(roundedRect: NSRect(x: x, y: y, width: w, height: lineH), xRadius: lineH / 2, yRadius: lineH / 2).fill()
+    // Rows from the top: key count and how far the row starts in (in key widths), like a real keyboard's stagger.
+    let columns: CGFloat = small ? 4 : 10
+    let rows: [(count: Int, offset: CGFloat)] = small ? [(4, 0), (4, 0), (3, 0.5)] : [(10, 0), (9, 0.3), (8, 0.75)]
+    let homeRow = 1
+    let homeKeys: Set<Int> = small ? [0, 3] : [3, 6]   // F and J
+    let pad = top.width * (small ? 0.07 : 0.06)
+    let pitch = (top.width - pad * 2) / columns
+    let gap = pitch * (small ? 0.2 : 0.14)
+    let rowCount = CGFloat(rows.count + 1)
+    let rowPitch = (top.height - pad * 2) / rowCount
+    func key(_ rect: NSRect, home: Bool) {
+        let r = min(rect.width, rect.height) * 0.22
+        (home ? color(0x1A45B0) : color(small ? 0x7F99DD : 0xA9BCEB)).setFill()
+        NSBezierPath(roundedRect: rect, xRadius: r, yRadius: r).fill()
+        let face = NSRect(x: rect.minX, y: rect.minY + rect.height * 0.14, width: rect.width, height: rect.height * 0.86)
+        (home ? color(0x2F6FEA) : color(small ? 0xA9BDF0 : 0xD3DEF8)).setFill()
+        NSBezierPath(roundedRect: face, xRadius: r, yRadius: r).fill()
+        if home {
+            let bumpW = face.width * 0.42, bumpH = max(face.height * 0.1, 1)
+            let bump = NSRect(x: face.midX - bumpW / 2, y: face.minY + face.height * 0.24, width: bumpW, height: bumpH)
+            color(0xFFFFFF, 0.95).setFill()
+            NSBezierPath(roundedRect: bump, xRadius: bumpH / 2, yRadius: bumpH / 2).fill()
+        }
     }
+    for (index, row) in rows.enumerated() {
+        let y = top.maxY - pad - rowPitch * CGFloat(index + 1)
+        for k in 0..<row.count {
+            let x = top.minX + pad + pitch * (row.offset + CGFloat(k))
+            key(NSRect(x: x + gap / 2, y: y + gap / 2, width: pitch - gap, height: rowPitch - gap),
+                home: index == homeRow && homeKeys.contains(k))
+        }
+    }
+    // Space bar, centred under the letters.
+    let spaceW = pitch * (small ? 2.5 : 5.5)
+    let spaceY = top.maxY - pad - rowPitch * rowCount
+    key(NSRect(x: top.midX - spaceW / 2 + gap / 2, y: spaceY + gap / 2, width: spaceW - gap, height: rowPitch - gap),
+        home: false)
 }
 
 func writePNG(pixels: Int, name: String) throws {

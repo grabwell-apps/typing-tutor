@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (23 December 2026)
+
+- A new app icon: a keyboard, with the home keys F and J marked in blue.
+
 ## 0.3.0 (23 December 2026)
 
 - **KeyCoach is now Grabwell Typing Tutor.** The app, its window, menus and messages use the new name, in every
