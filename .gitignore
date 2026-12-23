@@ -1,0 +1,9 @@
+.build/
+build/
+.swiftpm/
+.DS_Store
+.env
+backend/supabase/.temp/
+backend/supabase/.branches/
+__pycache__/
+*.pyc
