@@ -1,6 +1,6 @@
 # Language packs
 
-English is part of KeyCoach's code. Every other typing language is a language pack: one `.kcpack` file of
+English is part of Grabwell Typing Tutor's code. Every other typing language is a language pack: one `.kcpack` file of
 20–150 KB. `scripts/build-app.sh` builds all of them into the app (`Contents/Resources/LanguagePacks`, 1.9 MB);
 they are decoded the first time a language is used. A pack can also be downloaded in Settings › Language ›
 Language packs or installed from a file, to add another language or a newer version of a built-in one.
@@ -40,17 +40,17 @@ The app already contains every pack. A server is only needed to ship a corrected
 without a new app version. Upload the whole `build/LanguagePacks` folder (the `.kcpack` files and `index.json`, side by side) to any
 https location that serves files publicly, then point the app at it:
 
-- **Your own server or CDN**: set `KEYCOACH_PACKS_URL=https://…/language-packs` in `.env` and run
+- **Your own server or CDN**: set `TYPING_TUTOR_PACKS_URL=https://…/language-packs` in `.env` and run
   `./scripts/build-app.sh`. The URL is stored in the app's Info.plist as `KCPacksURL`.
 - **The online library's Supabase project**: create a public storage bucket named `language-packs` and
-  upload the files to its root. With `KEYCOACH_PACKS_URL` empty, the app uses
+  upload the files to its root. With `TYPING_TUTOR_PACKS_URL` empty, the app uses
   `<library URL>/storage/v1/object/public/language-packs`. Upload with the Supabase dashboard or CLI on your
   own machine; never put a service key in the app or in `.env`.
 
 Plain http is accepted only for `127.0.0.1` and `localhost`, for testing:
 
 ```sh
-cd build/LanguagePacks && python3 -m http.server 8765    # then KEYCOACH_PACKS_URL=http://127.0.0.1:8765
+cd build/LanguagePacks && python3 -m http.server 8765    # then TYPING_TUTOR_PACKS_URL=http://127.0.0.1:8765
 ```
 
 ## Update a pack
@@ -59,7 +59,7 @@ Edit the sources, raise `version` in `pack.json`, run the checks, then rebuild t
 `.kcpack` and `index.json` to the pack server. Settings shows an Update button when the server has a newer
 version than the built-in or installed one; an installed copy is used only while it is newer than the built-in
 pack, and removing it returns to the built-in one. A pack that needs
-an engine feature the app doesn't have (`requires`) is listed as "Needs a newer KeyCoach" instead of being
+an engine feature the app doesn't have (`requires`) is listed as "Needs a newer Grabwell Typing Tutor" instead of being
 installed.
 
 ## Before a public release

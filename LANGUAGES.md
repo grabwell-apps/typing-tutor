@@ -1,6 +1,6 @@
 # Languages plan
 
-KeyCoach reaches more people in two separate steps per language:
+Grabwell Typing Tutor reaches more people in two separate steps per language:
 
 1. **Interface**: menus, buttons, feedback and help in the person's language.
    This is translation only; the engine doesn't change.
@@ -107,7 +107,7 @@ script; the screen still draws whole letters.
   capitals, the Shift lesson teaches the other letters Shift types. Thai, which has no spaces between words,
   wraps between words using the system's dictionary.
 - **Typing schemes** (ko, vi, ja, zh-Hans, ta): the learner types the keys an input method would receive, and
-  KeyCoach reads keys directly, bypassing the input method, so no input source has to be added to the Mac. Korean is typed as 2-Set jamo; Vietnamese as
+  Grabwell Typing Tutor reads keys directly, bypassing the input method, so no input source has to be added to the Mac. Korean is typed as 2-Set jamo; Vietnamese as
   Telex per letter (â = aa, ơ = ow, đ = dd, tone key after the vowel); Japanese as romaji of the kana, with
   kanji readings from the pack; Chinese as toneless pinyin of each word, from the pack's readings (the reading shows above the text); Tamil
   as on Tamil99, where a vowel key after a consonant adds its sign (கா = க then ஆ), as Tamil99 keyboards do.

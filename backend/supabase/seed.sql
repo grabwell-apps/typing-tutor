@@ -1,4 +1,4 @@
--- Starter texts for the KeyCoach online library. All written for KeyCoach.
+-- Starter texts for the Grabwell Typing Tutor online library. All written for Grabwell Typing Tutor.
 -- Loaded by `supabase db reset` locally; on a hosted project run this file once in the SQL editor
 -- (or `psql "$DATABASE_URL" -f supabase/seed.sql`).
 

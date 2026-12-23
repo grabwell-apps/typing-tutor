@@ -1,8 +1,8 @@
-# Translating KeyCoach's interface
+# Translating Grabwell Typing Tutor's interface
 
-KeyCoach is a touch-typing tutor for the Mac (lessons, a custom review, typing tests, games, statistics).
+Grabwell Typing Tutor is a touch-typing tutor for the Mac (lessons, a custom review, typing tests, games, statistics).
 The interface is translated. The text people **type** is chosen separately (English, Spanish or French) and lives in
-`Sources/KeyCoachCore/Content/`, not here.
+`Sources/TypingTutorCore/Content/`, not here.
 
 ## Files
 
@@ -19,7 +19,7 @@ The interface is translated. The text people **type** is chosen separately (Engl
 1. **Placeholders**: keep every `%@`, `%lld`, `%d`, `%f` with the same types and count. To reorder them,
    number them: `%2$@ … %1$lld`. A literal percent sign is written `%%` in keys that contain placeholders
    (for example `%lld%% accuracy`); keep it as `%%`. In keys with no placeholders a lone `%` stays `%`.
-2. **Keep as is**: the name KeyCoach; key names shown in symbols (⌘, ⌥, ⇧, Return in shortcuts like
+2. **Keep as is**: the name Grabwell Typing Tutor; key names shown in symbols (⌘, ⌥, ⇧, Return in shortcuts like
    `(⌘Return)` may be translated only for the word); letters and symbols being taught (`f j`, `a–z`,
    `, .`, `; :`); the file name parts `.csv` / `.pdf` are added by the app, not in the strings.
 3. **Typing terms**: use the usual words in typing tutors in that language. WPM may become the local

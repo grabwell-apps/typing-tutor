@@ -1,16 +1,17 @@
 #!/bin/zsh
-# Packages a built app for installing without the source: build/release/KeyCoach-<version>.dmg (the app and a link to
+# Packages a built app for installing without the source: build/release/GrabwellTypingTutor-<version>.dmg (the app and a link to
 # Applications), INSTALL.txt and SHA256SUMS.txt. Run ./scripts/build-app.sh first; the version is the one it built.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-APP_NAME=KeyCoach
+APP_NAME="Grabwell Typing Tutor"
+FILE_NAME=GrabwellTypingTutor   # no spaces: download addresses stay plain
 APP="build/$APP_NAME.app"
 [ -d "$APP" ] || { echo "No $APP: run ./scripts/build-app.sh first" >&2; exit 1; }
 VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")
 codesign --verify --deep "$APP"
 
 OUT=build/release
-NAME="$APP_NAME-$VERSION"
+NAME="$FILE_NAME-$VERSION"
 rm -rf "$OUT"; mkdir -p "$OUT"
 
 cat > "$OUT/INSTALL.txt" <<NOTES
@@ -25,7 +26,7 @@ Requires macOS 14 or later, on a Mac of the same kind it was built on ($(uname -
 NOTES
 
 # Disk image: the app (copied with ditto so signatures and attributes stay intact), Applications, the notes.
-STAGE=$(mktemp -d "/tmp/$APP_NAME-dmg.XXXXXX")
+STAGE=$(mktemp -d "/tmp/$FILE_NAME-dmg.XXXXXX")
 trap 'rm -rf "$STAGE"' EXIT
 ditto "$APP" "$STAGE/$APP_NAME.app"
 ln -s /Applications "$STAGE/Applications"

@@ -1,4 +1,4 @@
--- KeyCoach online test library.
+-- Grabwell Typing Tutor online test library.
 -- Anyone with the project's public (anon / publishable) key can read published texts. Nobody can write
 -- with that key: texts are added by the project owner (dashboard, SQL, or the service key on a server).
 
@@ -20,7 +20,7 @@ create table public.library_texts (
     updated_at  timestamptz not null default now()
 );
 
-comment on table public.library_texts is 'Typing-test passages that KeyCoach downloads into its Typing Test page.';
+comment on table public.library_texts is 'Typing-test passages that Grabwell Typing Tutor downloads into its Typing Test page.';
 
 create index library_texts_published_language on public.library_texts (language, level, title) where published;
 

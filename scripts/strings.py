@@ -1,4 +1,4 @@
-"""Localization helper for KeyCoach.
+"""Localization helper for Grabwell Typing Tutor.
 
 collect <stringsdata dir> <en.json> [--gaps]   gather keys from the compiler's .stringsdata files
 check                                           compare every Localization/<lang>.json with en.json
@@ -44,7 +44,7 @@ def collect(src, dest, gaps):
     print(f'{len(out)} keys -> {os.path.relpath(dest, ROOT)}')
     if gaps:
         known = {re.sub(r'%(?:\d+\$)?(?:lld|ld|d|@|f|\.\d+f)', '%@', k).replace('%%', '%') for k in out}
-        for path in sorted(glob.glob(os.path.join(ROOT, 'Sources/KeyCoach/**/*.swift'), recursive=True)):
+        for path in sorted(glob.glob(os.path.join(ROOT, 'Sources/TypingTutor/**/*.swift'), recursive=True)):
             for n, s in literals(open(path).read()):
                 if re.search(r'[A-Za-z]{2,}', s) and re.search(r'\s', s) and s not in known:
                     print(f'GAP {os.path.relpath(path, ROOT)}:{n}: {s}')

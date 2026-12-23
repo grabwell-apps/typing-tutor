@@ -1,5 +1,5 @@
 import Foundation
-import KeyCoachCore
+import TypingTutorCore
 
 // kcpack build <sources> <output>: compiles every LanguagePacks/<code>/ folder into <output>/<code>.kcpack and
 // writes <output>/index.json for the pack server. Upload the whole output folder.

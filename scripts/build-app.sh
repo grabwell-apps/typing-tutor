@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds KeyCoach and wraps it in a double-clickable .app bundle in ./build.
+# Builds Grabwell Typing Tutor and wraps it in a double-clickable .app bundle in ./build.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 CONFIG=${1:-release}
@@ -18,20 +18,20 @@ read_env() { # name
   fi
   print -r -- "$value"
 }
-LIBRARY_URL=$(read_env KEYCOACH_LIBRARY_URL)
-LIBRARY_KEY=$(read_env KEYCOACH_LIBRARY_KEY)
-PACKS_URL=$(read_env KEYCOACH_PACKS_URL)
+LIBRARY_URL=$(read_env TYPING_TUTOR_LIBRARY_URL)
+LIBRARY_KEY=$(read_env TYPING_TUTOR_LIBRARY_KEY)
+PACKS_URL=$(read_env TYPING_TUTOR_PACKS_URL)
 if [ -n "$LIBRARY_KEY" ]; then
   # A secret key would let anyone who opens the app write to the database. Refuse it.
   payload=$(print -r -- "$LIBRARY_KEY" | cut -d. -f2 | tr '_-' '/+')
   while [ $(( ${#payload} % 4 )) -ne 0 ]; do payload="$payload="; done
   if [[ "$LIBRARY_KEY" == sb_secret_* ]] || print -r -- "$payload" | base64 -d 2>/dev/null | grep -q '"service_role"'; then
-    print -u2 "error: KEYCOACH_LIBRARY_KEY is a secret (service) key. Use the project's publishable or anon key."
+    print -u2 "error: TYPING_TUTOR_LIBRARY_KEY is a secret (service) key. Use the project's publishable or anon key."
     exit 1
   fi
 fi
 if [[ ( -n "$LIBRARY_URL" && -z "$LIBRARY_KEY" ) || ( -z "$LIBRARY_URL" && -n "$LIBRARY_KEY" ) ]]; then
-  print -u2 "error: set both KEYCOACH_LIBRARY_URL and KEYCOACH_LIBRARY_KEY, or neither."
+  print -u2 "error: set both TYPING_TUTOR_LIBRARY_URL and TYPING_TUTOR_LIBRARY_KEY, or neither."
   exit 1
 fi
 xml_escape() { print -r -- "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
@@ -41,12 +41,12 @@ if [ -n "$LIBRARY_URL" ]; then
   <key>KCLibraryKey</key><string>$(xml_escape "$LIBRARY_KEY")</string>"
   print "Online test library: $LIBRARY_URL"
 else
-  print "Online test library: not configured (set KEYCOACH_LIBRARY_URL and KEYCOACH_LIBRARY_KEY in .env)"
+  print "Online test library: not configured (set TYPING_TUTOR_LIBRARY_URL and TYPING_TUTOR_LIBRARY_KEY in .env)"
 fi
 
 if [ -n "$PACKS_URL" ]; then
   if [[ "$PACKS_URL" != https://* && "$PACKS_URL" != http://127.0.0.1* && "$PACKS_URL" != http://localhost* ]]; then
-    print -u2 "error: KEYCOACH_PACKS_URL must be https (plain http only for 127.0.0.1 or localhost)."
+    print -u2 "error: TYPING_TUTOR_PACKS_URL must be https (plain http only for 127.0.0.1 or localhost)."
     exit 1
   fi
   LIBRARY_PLIST="$LIBRARY_PLIST
@@ -55,17 +55,19 @@ if [ -n "$PACKS_URL" ]; then
 elif [ -n "$LIBRARY_URL" ]; then
   print "Language packs: $LIBRARY_URL/storage/v1/object/public/language-packs"
 else
-  print "Language packs: no server (install from file only; set KEYCOACH_PACKS_URL in .env)"
+  print "Language packs: no server (install from file only; set TYPING_TUTOR_PACKS_URL in .env)"
 fi
 
-swift build -c "$CONFIG" --product KeyCoach
-BIN="$(swift build -c "$CONFIG" --show-bin-path)/KeyCoach"
-APP=build/KeyCoach.app
+APP_NAME="Grabwell Typing Tutor"
+EXECUTABLE=GrabwellTypingTutor
+swift build -c "$CONFIG" --product TypingTutor
+BIN="$(swift build -c "$CONFIG" --show-bin-path)/TypingTutor"
+APP="build/$APP_NAME.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN" "$APP/Contents/MacOS/KeyCoach"
+cp "$BIN" "$APP/Contents/MacOS/$EXECUTABLE"
 # No debug or local symbols in the shipped app (they carry build paths).
-strip -S -x "$APP/Contents/MacOS/KeyCoach"
+strip -S -x "$APP/Contents/MacOS/$EXECUTABLE"
 [ -f Packaging/AppIcon.icns ] || { swift scripts/make-icon.swift build/AppIcon.iconset && iconutil -c icns build/AppIcon.iconset -o Packaging/AppIcon.icns; }
 cp Packaging/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # Every typing language: LanguagePacks/<code>/ -> Resources/LanguagePacks/<code>.kcpack + index.json (about 2 MB).
@@ -81,16 +83,16 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>KeyCoach</string>
-  <key>CFBundleDisplayName</key><string>KeyCoach</string>
-  <key>CFBundleIdentifier</key><string>app.keycoach.mac</string>
-  <key>CFBundleExecutable</key><string>KeyCoach</string>
+  <key>CFBundleName</key><string>$APP_NAME</string>
+  <key>CFBundleDisplayName</key><string>$APP_NAME</string>
+  <key>CFBundleIdentifier</key><string>app.grabwell.typingtutor</string>
+  <key>CFBundleExecutable</key><string>$EXECUTABLE</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array>$LOCALIZATIONS</array>
-  <key>CFBundleShortVersionString</key><string>0.2.0</string>
-  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>0.3.0</string>
+  <key>CFBundleVersion</key><string>3</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.education</string>
   <key>NSHighResolutionCapable</key><true/>

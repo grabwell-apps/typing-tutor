@@ -1,6 +1,6 @@
 # Language pack format
 
-A language pack is everything KeyCoach needs to teach typing in one language, as data. English is built into
+A language pack is everything Grabwell Typing Tutor needs to teach typing in one language, as data. English is built into
 the app; every other language is a pack that people download from Settings › Language (or install from a
 file), so the app stays small however many languages exist.
 
@@ -18,7 +18,7 @@ download that doesn't match.
 ## Rules for content
 
 - **Original writing.** Words lists are ordinary vocabulary; sentences, passages and tests are written for
-  KeyCoach. Never copy text from another typing program or from a copyrighted source. The only borrowed text is
+  Grabwell Typing Tutor. Never copy text from another typing program or from a copyrighted source. The only borrowed text is
   the book, which must be in the public domain (Project Gutenberg, Wikisource), published before 1930.
 - **Typeable on the language's own keyboard.** Every character must be typeable on the first installed layout
   in `suggestedLayouts`. No typographic quotes or dashes: use straight `"` and `'`, and `-` (a hyphen with spaces
@@ -41,7 +41,7 @@ download that doesn't match.
   Prefer the layout's own digits only if people really type them (Thai and Hindi text mostly uses 0–9).
 
 - **Languages typed through a scheme** (Korean, Vietnamese, Japanese, Chinese, Tamil). The text is written in the
-  language's own script and typed with the keys of its usual scheme; KeyCoach reads the keys itself (not the
+  language's own script and typed with the keys of its usual scheme; Grabwell Typing Tutor reads the keys itself (not the
   input method), shows the text, and shows the keys of the word being typed above it. Set `typing` and add `ime`
   to `requires`:
   - `"hangul"` (Korean 2-Set): Hangul syllables are typed jamo by jamo (한 = ㅎ ㅏ ㄴ; 과 = ㄱ ㅗ ㅏ). `alphabet` is
@@ -72,7 +72,7 @@ download that doesn't match.
 | `name` | The language's own name: `Deutsch`, `Türkçe`. |
 | `englishName` | `German`, `Turkish`. |
 | `version` | `1`; raise it whenever the content changes, so installed copies are offered the update. |
-| `requires` | Engine features: `latin` (Latin letters), `nonlatin` (another script whose letters come from its layout: Cyrillic, Arabic), `rtl` (right-to-left), `clusters` (letters made of several keys), `ime` (typed through a scheme, with `typing`). Russian is `["nonlatin"]`, Arabic `["nonlatin", "rtl"]`, Hindi and Thai `["nonlatin", "clusters"]` (`clusters`: one visible letter takes several keys, कि = क + ि). Packs that need features this app lacks are shown as "Needs a newer KeyCoach". |
+| `requires` | Engine features: `latin` (Latin letters), `nonlatin` (another script whose letters come from its layout: Cyrillic, Arabic), `rtl` (right-to-left), `clusters` (letters made of several keys), `ime` (typed through a scheme, with `typing`). Russian is `["nonlatin"]`, Arabic `["nonlatin", "rtl"]`, Hindi and Thai `["nonlatin", "clusters"]` (`clusters`: one visible letter takes several keys, कि = क + ि). Packs that need features this app lacks are shown as "Needs a newer Grabwell Typing Tutor". |
 | `direction` | `"ltr"` or `"rtl"`. |
 | `extraLetters` | Letters beyond a–z, lower case then upper case, as one string: `"äöüßÄÖÜ"`. Empty if none. |
 | `punctuationMarks` | Punctuation the language adds beyond the common set: `"¿¡"`, `"«»"`, `"،؛؟"`. |

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (23 December 2026)
+
+- **KeyCoach is now Grabwell Typing Tutor.** The app, its window, menus and messages use the new name, in every
+  interface language.
+- The first time it opens, Grabwell Typing Tutor brings over your progress, users, installed language packs and
+  settings from KeyCoach. The KeyCoach copy is left as it was, so you can delete the old app afterwards.
+- Your data now lives in `~/Library/Application Support/Grabwell Typing Tutor`.
+- Course and text files exported from KeyCoach still open.
+
 ## 0.2.0 (20 December 2026)
 
 - **Speed Test**, at the top of the sidebar: common words ready to type, the clock starting with your first key.
